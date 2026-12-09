@@ -17,7 +17,7 @@ repository as a custom repository:
 
 1. Go to **Settings → Marketplace**.
 2. Select **Add from link** at the top of the page.
-3. Paste `https://github.com/swiss6th/virtual-triggers` into the text field
+3. Paste `https://github.com/swiss6th/ha-virtual-triggers` into the text field
    and confirm.
 4. Find **Virtual Triggers** in the Marketplace and download it.
 5. Restart Home Assistant if you're asked to.
