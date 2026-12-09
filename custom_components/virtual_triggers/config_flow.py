@@ -18,14 +18,16 @@ from homeassistant.config_entries import (
 )
 from homeassistant.const import CONF_NAME
 from homeassistant.core import callback
+from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.selector import (
+    BooleanSelector,
     SelectOptionDict,
     SelectSelector,
     SelectSelectorConfig,
     SelectSelectorMode,
 )
 
-from .const import CONF_BUTTONS, DOMAIN
+from .const import CONF_BUTTONS, CONF_HIDE_BUTTONS, DEFAULT_HIDE_BUTTONS, DOMAIN
 
 CONF_BUTTON = "button"
 
@@ -60,7 +62,12 @@ class VirtualTriggersConfigFlow(ConfigFlow, domain=DOMAIN):
                 errors[CONF_NAME] = "name_exists"
             else:
                 return self.async_create_entry(
-                    title=name, data={}, options={CONF_BUTTONS: {}}
+                    title=name,
+                    data={},
+                    options={
+                        CONF_BUTTONS: {},
+                        CONF_HIDE_BUTTONS: DEFAULT_HIDE_BUTTONS,
+                    },
                 )
 
         return self.async_show_form(
@@ -113,13 +120,12 @@ class VirtualTriggersOptionsFlow(OptionsFlow):
     async def async_step_init(
         self, user_input: dict[str, Any] | None = None
     ) -> ConfigFlowResult:
-        """Show the menu, or go straight to adding if there are no buttons."""
-        if not self._buttons:
-            return await self.async_step_add_button()
-        return self.async_show_menu(
-            step_id="init",
-            menu_options=["add_button", "rename_button", "remove_button"],
-        )
+        """Show the menu. Rename and remove only appear once there are buttons."""
+        menu_options = ["add_button"]
+        if self._buttons:
+            menu_options += ["rename_button", "remove_button"]
+        menu_options.append("settings")
+        return self.async_show_menu(step_id="init", menu_options=menu_options)
 
     async def async_step_add_button(
         self, user_input: dict[str, Any] | None = None
@@ -183,3 +189,39 @@ class VirtualTriggersOptionsFlow(OptionsFlow):
                 {vol.Optional(CONF_BUTTONS): self._button_selector(multiple=True)}
             ),
         )
+
+    async def async_step_settings(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Change device settings."""
+        hide = self.config_entry.options.get(CONF_HIDE_BUTTONS, DEFAULT_HIDE_BUTTONS)
+        if user_input is not None:
+            new_hide = user_input[CONF_HIDE_BUTTONS]
+            if new_hide != hide:
+                self._apply_hidden(new_hide)
+            return self.async_create_entry(
+                data={**self.config_entry.options, CONF_HIDE_BUTTONS: new_hide}
+            )
+
+        return self.async_show_form(
+            step_id="settings",
+            data_schema=vol.Schema(
+                {vol.Required(CONF_HIDE_BUTTONS, default=hide): BooleanSelector()}
+            ),
+        )
+
+    def _apply_hidden(self, hide: bool) -> None:
+        """Hide or unhide this device's existing buttons.
+
+        Buttons the user hid themselves (in the entity's settings) stay hidden.
+        """
+        ent_reg = er.async_get(self.hass)
+        for reg_entry in er.async_entries_for_config_entry(
+            ent_reg, self.config_entry.entry_id
+        ):
+            if hide and reg_entry.hidden_by is None:
+                ent_reg.async_update_entity(
+                    reg_entry.entity_id, hidden_by=er.RegistryEntryHider.INTEGRATION
+                )
+            elif not hide and reg_entry.hidden_by is er.RegistryEntryHider.INTEGRATION:
+                ent_reg.async_update_entity(reg_entry.entity_id, hidden_by=None)

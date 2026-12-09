@@ -43,6 +43,10 @@ To update, replace the folder with the newer version and restart again.
 2. On the integration page, select the device entry's **Configure** (cog)
    button to add, rename or remove buttons. Renaming keeps the entity ID.
    To remove a device, delete its entry.
+
+   The same menu has **Settings**, where **Hide buttons** is on by default.
+   Hidden buttons stay out of automatically generated dashboards but still
+   work in automations and as HomeKit Bridge triggers.
 3. Press a button from an automation:
 
    ```yaml
@@ -62,6 +66,7 @@ To update, replace the folder with the newer version and restart again.
    the HomeKit Bridge entry so HomeKit sees the change.
 
 Only virtual devices you add under HomeKit Bridge's Devices option are exposed
-as programmable switches. If HomeKit Bridge also exposes the `button` domain as
-entities, each button shows up a second time as a plain switch, so exclude
-these button entities from the bridge.
+as programmable switches. HomeKit Bridge doesn't expose hidden entities, so with
+**Hide buttons** on, the buttons don't also show up as plain switches. If you
+turn it off and HomeKit Bridge exposes the `button` domain, exclude these
+button entities from the bridge.

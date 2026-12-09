@@ -9,7 +9,7 @@ from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
-from .const import CONF_BUTTONS, DOMAIN
+from .const import CONF_BUTTONS, CONF_HIDE_BUTTONS, DEFAULT_HIDE_BUTTONS, DOMAIN
 
 
 def _unique_id(entry: ConfigEntry, button_id: str) -> str:
@@ -51,6 +51,11 @@ class VirtualTriggerButton(ButtonEntity):
         """Initialize the button."""
         self._attr_unique_id = _unique_id(entry, button_id)
         self._attr_name = name
+        # Only applies when the entity is first registered; the Settings step
+        # of the options flow updates buttons that already exist.
+        self._attr_entity_registry_visible_default = not entry.options.get(
+            CONF_HIDE_BUTTONS, DEFAULT_HIDE_BUTTONS
+        )
         self._attr_device_info = DeviceInfo(identifiers={(DOMAIN, entry.entry_id)})
 
     async def async_press(self) -> None:

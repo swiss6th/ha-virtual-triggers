@@ -1,0 +1,66 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Add a virtual device",
+        "description": "Creates an empty virtual device. Add buttons to it afterwards with the device's Configure (cog) button on the integration page.",
+        "data": {
+          "name": "Device name"
+        }
+      }
+    },
+    "error": {
+      "empty_name": "Enter a name.",
+      "name_exists": "A virtual device with this name already exists."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Buttons",
+        "menu_options": {
+          "add_button": "Add a button",
+          "rename_button": "Rename a button",
+          "remove_button": "Remove buttons",
+          "settings": "Settings"
+        }
+      },
+      "add_button": {
+        "title": "Add a button",
+        "description": "Each button gives this device a \"pressed\" trigger.",
+        "data": {
+          "name": "Button name"
+        }
+      },
+      "rename_button": {
+        "title": "Rename a button",
+        "description": "The entity ID stays the same, so automations keep working.",
+        "data": {
+          "button": "Button",
+          "name": "New name"
+        }
+      },
+      "remove_button": {
+        "title": "Remove buttons",
+        "description": "The selected buttons and their entities are deleted.",
+        "data": {
+          "buttons": "Buttons to remove"
+        }
+      },
+      "settings": {
+        "title": "Settings",
+        "data": {
+          "hide_buttons": "Hide buttons"
+        },
+        "data_description": {
+          "hide_buttons": "Keeps this device's buttons out of automatically generated dashboards and HomeKit Bridge's entity list. Hidden buttons still work in automations and as HomeKit Bridge triggers. Changing this updates existing buttons too, except ones you hid yourself."
+        }
+      }
+    },
+    "error": {
+      "empty_name": "Enter a name.",
+      "name_exists": "This device already has a button with this name.",
+      "unknown_button": "That button no longer exists."
+    }
+  }
+}

@@ -9,5 +9,5 @@
   "iot_class": "calculated",
   "issue_tracker": "https://github.com/swiss6th/ha-virtual-triggers/issues",
   "requirements": [],
-  "version": "1.1.4"
+  "version": "1.2.0"
 }
