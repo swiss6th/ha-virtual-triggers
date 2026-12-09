@@ -21,8 +21,12 @@ PLATFORMS: list[Platform] = [Platform.BUTTON]
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     """Set up a virtual device from a config entry."""
     # Create the device up front so it exists even before any button is added.
+    # It belongs to the entry itself, not to any button subentry (see button.py).
+    # Passing config_subentry_id=None also moves the device back to the entry
+    # if version 1.0.0 had attached it to a button subentry.
     dr.async_get(hass).async_get_or_create(
         config_entry_id=entry.entry_id,
+        config_subentry_id=None,
         identifiers={(DOMAIN, entry.entry_id)},
         name=entry.title,
         manufacturer=MANUFACTURER,
