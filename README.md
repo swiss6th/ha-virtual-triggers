@@ -1,4 +1,4 @@
-# Virtual Triggers
+# <img src="https://raw.githubusercontent.com/swiss6th/ha-virtual-triggers/main/custom_components/virtual_triggers/brand/icon.png" alt="" width="40" height="40" align="absmiddle"> Virtual Triggers
 
 A Home Assistant custom integration for virtual devices that have buttons.
 Each button gives its device a "pressed" device trigger. The main use is
