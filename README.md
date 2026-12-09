@@ -44,7 +44,8 @@ To update, replace the folder with the newer version and restart again.
    button to add, rename or remove buttons. Renaming keeps the entity ID.
    To remove a device, delete its entry.
 
-   The same menu has **Settings**, where **Hide buttons** is on by default.
+   The same menu has **Button visibility**, where hiding buttons is on by
+   default.
    Hidden buttons stay out of automatically generated dashboards but still
    work in automations and as HomeKit Bridge triggers.
 3. Press a button from an automation:

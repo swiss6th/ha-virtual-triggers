@@ -22,7 +22,7 @@
           "add_button": "Add a button",
           "rename_button": "Rename a button",
           "remove_button": "Remove buttons",
-          "settings": "Settings"
+          "visibility": "Button visibility"
         }
       },
       "add_button": {
@@ -47,13 +47,14 @@
           "buttons": "Buttons to remove"
         }
       },
-      "settings": {
-        "title": "Settings",
+      "visibility": {
+        "title": "Button visibility",
+        "description": "Hidden buttons stay out of automatically generated dashboards and entity lists, and HomeKit Bridge doesn't show them as switches. They still work in automations and as HomeKit Bridge triggers.",
         "data": {
-          "hide_buttons": "Hide buttons"
+          "hide_buttons": "Hide this device's buttons"
         },
         "data_description": {
-          "hide_buttons": "Keeps this device's buttons out of automatically generated dashboards and HomeKit Bridge's entity list. Hidden buttons still work in automations and as HomeKit Bridge triggers. Changing this updates existing buttons too, except ones you hid yourself."
+          "hide_buttons": "Applies to existing and new buttons. Buttons you hid yourself in their entity settings stay hidden."
         }
       }
     },

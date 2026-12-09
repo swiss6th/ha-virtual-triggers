@@ -124,7 +124,7 @@ class VirtualTriggersOptionsFlow(OptionsFlow):
         menu_options = ["add_button"]
         if self._buttons:
             menu_options += ["rename_button", "remove_button"]
-        menu_options.append("settings")
+        menu_options.append("visibility")
         return self.async_show_menu(step_id="init", menu_options=menu_options)
 
     async def async_step_add_button(
@@ -190,10 +190,10 @@ class VirtualTriggersOptionsFlow(OptionsFlow):
             ),
         )
 
-    async def async_step_settings(
+    async def async_step_visibility(
         self, user_input: dict[str, Any] | None = None
     ) -> ConfigFlowResult:
-        """Change device settings."""
+        """Choose whether this device's buttons are hidden."""
         hide = self.config_entry.options.get(CONF_HIDE_BUTTONS, DEFAULT_HIDE_BUTTONS)
         if user_input is not None:
             new_hide = user_input[CONF_HIDE_BUTTONS]
@@ -204,7 +204,7 @@ class VirtualTriggersOptionsFlow(OptionsFlow):
             )
 
         return self.async_show_form(
-            step_id="settings",
+            step_id="visibility",
             data_schema=vol.Schema(
                 {vol.Required(CONF_HIDE_BUTTONS, default=hide): BooleanSelector()}
             ),
