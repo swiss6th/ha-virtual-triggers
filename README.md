@@ -6,7 +6,7 @@ HomeKit Bridge, which shows device triggers as Stateless Programmable Switch
 buttons. You can assign a HomeKit scene to each button and press it from a
 Home Assistant automation.
 
-Requires Home Assistant 2025.3 or newer (config subentries).
+Requires Home Assistant 2025.3 or newer.
 
 ## Install
 
@@ -20,14 +20,11 @@ as a custom repository of type "Integration".
 ## Use
 
 1. **Settings → Devices & services → Add integration → Virtual Triggers.**
-   Enter a device name, for example "HomeKit Scenes". Repeat for each virtual
-   device you want.
-2. On the integration page, use **⋮ → Add button** on a device entry to add a
-   button, for example "Movie Night".
-   - **Rename** a button: open the button's menu and choose Reconfigure. Its
-     entity ID stays the same.
-   - **Remove** a button: open the button's menu and choose Delete.
-   - **Remove** a device: delete its entry.
+   Enter a device name, for example "HomeKit Scenes". Each virtual device is
+   its own entry. To add another, use **Add entry** on the integration page.
+2. On the integration page, select the device entry's **Configure** (cog)
+   button to add, rename or remove buttons. Renaming keeps the entity ID.
+   To remove a device, delete its entry.
 3. Press a button from an automation:
 
    ```yaml
@@ -35,6 +32,9 @@ as a custom repository of type "Integration".
    target:
      entity_id: button.homekit_scenes_movie_night
    ```
+
+Upgrading from 1.0.x moves existing buttons over automatically and keeps
+their entity IDs.
 
 ## HomeKit Bridge
 

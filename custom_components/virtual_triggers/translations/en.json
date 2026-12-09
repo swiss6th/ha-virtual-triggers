@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "Add a virtual device",
-        "description": "Creates an empty virtual device. Add buttons to it afterwards with \"Add button\" on the integration page.",
+        "description": "Creates an empty virtual device. Add buttons to it afterwards with the device's Configure (cog) button on the integration page.",
         "data": {
           "name": "Device name"
         }
@@ -14,35 +14,43 @@
       "name_exists": "A virtual device with this name already exists."
     }
   },
-  "config_subentries": {
-    "button": {
-      "entry_type": "Button",
-      "initiate_flow": {
-        "user": "Add button"
-      },
-      "step": {
-        "user": {
-          "title": "Add a button",
-          "description": "Each button gives this device a \"pressed\" trigger.",
-          "data": {
-            "name": "Button name"
-          }
-        },
-        "reconfigure": {
-          "title": "Rename button",
-          "description": "The entity ID stays the same, so automations keep working.",
-          "data": {
-            "name": "Button name"
-          }
+  "options": {
+    "step": {
+      "init": {
+        "title": "Buttons",
+        "menu_options": {
+          "add_button": "Add a button",
+          "rename_button": "Rename a button",
+          "remove_button": "Remove buttons"
         }
       },
-      "error": {
-        "empty_name": "Enter a name.",
-        "name_exists": "This device already has a button with this name."
+      "add_button": {
+        "title": "Add a button",
+        "description": "Each button gives this device a \"pressed\" trigger.",
+        "data": {
+          "name": "Button name"
+        }
       },
-      "abort": {
-        "reconfigure_successful": "Button renamed."
+      "rename_button": {
+        "title": "Rename a button",
+        "description": "The entity ID stays the same, so automations keep working.",
+        "data": {
+          "button": "Button",
+          "name": "New name"
+        }
+      },
+      "remove_button": {
+        "title": "Remove buttons",
+        "description": "The selected buttons and their entities are deleted.",
+        "data": {
+          "buttons": "Buttons to remove"
+        }
       }
+    },
+    "error": {
+      "empty_name": "Enter a name.",
+      "name_exists": "This device already has a button with this name.",
+      "unknown_button": "That button no longer exists."
     }
   }
 }
