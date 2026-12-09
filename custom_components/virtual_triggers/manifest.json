@@ -1,13 +1,13 @@
 {
   "domain": "virtual_triggers",
   "name": "Virtual Triggers",
-  "codeowners": [],
+  "codeowners": ["@swiss6th"],
   "config_flow": true,
   "dependencies": [],
-  "documentation": "https://github.com/your-username/virtual-triggers",
+  "documentation": "https://github.com/swiss6th/virtual-triggers",
   "integration_type": "hub",
   "iot_class": "calculated",
-  "issue_tracker": "https://github.com/your-username/virtual-triggers/issues",
+  "issue_tracker": "https://github.com/swiss6th/virtual-triggers/issues",
   "requirements": [],
-  "version": "1.1.0"
+  "version": "1.1.1"
 }
