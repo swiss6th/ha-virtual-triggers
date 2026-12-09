@@ -10,12 +10,30 @@ Requires Home Assistant 2025.3 or newer.
 
 ## Install
 
-**Manually:** copy `custom_components/virtual_triggers` into the
-`custom_components` folder of your Home Assistant config directory (create the
-folder if it doesn't exist), then restart Home Assistant.
+### With the Marketplace (Home Assistant 2026.11 or newer)
 
-**With HACS:** push this folder to a GitHub repository, then add it in HACS
-as a custom repository of type "Integration".
+Virtual Triggers isn't listed in the Marketplace catalog, so add this
+repository as a custom repository:
+
+1. Go to **Settings → Marketplace**.
+2. Select **Add from link** at the top of the page.
+3. Paste `https://github.com/swiss6th/virtual-triggers` into the text field
+   and confirm.
+4. Find **Virtual Triggers** in the Marketplace and download it.
+5. Restart Home Assistant if you're asked to.
+
+The Marketplace then shows updates to Virtual Triggers like any other
+download.
+
+### Manually
+
+1. Download this repository (**Code → Download ZIP**) and extract it.
+2. Copy the `custom_components/virtual_triggers` folder into the
+   `custom_components` folder of your Home Assistant config directory.
+   Create that folder if it doesn't exist.
+3. Restart Home Assistant.
+
+To update, replace the folder with the newer version and restart again.
 
 ## Use
 
