@@ -51,9 +51,6 @@ To update, replace the folder with the newer version and restart again.
      entity_id: button.homekit_scenes_movie_night
    ```
 
-Upgrading from 1.0.x moves existing buttons over automatically and keeps
-their entity IDs.
-
 ## HomeKit Bridge
 
 1. Open the HomeKit Bridge entry's options (**Configure**) and add the virtual
